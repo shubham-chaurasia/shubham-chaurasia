@@ -1,0 +1,27 @@
+version: '3.9'
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env.example
+    ports:
+      - '8080:8080'
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080
+    ports:
+      - '5173:5173'
+    depends_on:
+      - backend
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vastu
+      POSTGRES_USER: vastu
+      POSTGRES_PASSWORD: vastu
+    ports:
+      - '5432:5432'
