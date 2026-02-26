@@ -1,0 +1,9 @@
+{
+  "name": "vastu-astro-alignment-checker",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "test": "npm --workspace backend test",
+    "lint": "npm --workspace backend run lint && npm --workspace frontend run lint"
+  }
+}
